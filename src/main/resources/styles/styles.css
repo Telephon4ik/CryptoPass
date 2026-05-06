@@ -1,0 +1,755 @@
+/* ============================================================================
+   1. ROOT VARIABLES & BASE STYLES
+   ============================================================================ */
+
+.root {
+    /* Основные шрифты */
+    -fx-font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+
+    /* Базовые цвета темы */
+    -fx-base: #0f172a;
+    -fx-background: #0a0f1d;
+    -fx-control-inner-background: #1e293b;
+    -fx-text-fill: #e2e8f0;
+
+    /* Цвета фокуса */
+    -fx-focus-color: #3b82f6;
+    -fx-faint-focus-color: #3b82f622;
+
+    /* Цветовая палитра - фоны */
+    -bg-primary: #0a0f1d;      /* Основной фон */
+    -bg-secondary: #0f172a;     /* Вторичный фон */
+    -bg-tertiary: #1e293b;      /* Третичный фон */
+    -bg-hover: #334155;          /* Фон при наведении */
+
+    /* Цветовая палитра - акценты */
+    -accent-primary: #3b82f6;      /* Основной акцент (синий) */
+    -accent-primary-dark: #2563eb; /* Тёмный акцент */
+    -accent-primary-light: #60a5fa;/* Светлый акцент */
+    -accent-success: #10b981;       /* Успех (зелёный) */
+    -accent-warning: #f59e0b;       /* Предупреждение (оранжевый) */
+    -accent-danger: #ef4444;        /* Опасность (красный) */
+
+    /* Цветовая палитра - текст */
+    -text-primary: #f1f5f9;     /* Основной текст */
+    -text-secondary: #94a3b8;    /* Вторичный текст */
+    -text-muted: #64748b;        /* Приглушённый текст */
+
+    /* Цветовая палитра - границы */
+    -border-color: #334155;      /* Основной цвет границы */
+    -border-light: #475569;      /* Светлая граница */
+}
+
+
+/* ============================================================================
+   2. CUSTOM FONT DEFINITIONS
+   ============================================================================ */
+
+@font-face {
+    font-family: 'Inter';
+    src: url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+}
+
+
+/* ============================================================================
+   3. SCROLLBAR & VIEWPORT STYLES
+   ============================================================================ */
+
+/* Scroll Pane - прозрачный фон */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane:focused {
+    -fx-background-color: transparent;
+}
+
+/* Вертикальный скроллбар */
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+    -fx-padding: 0;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #475569;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #64748b;
+}
+
+/* Горизонтальный скроллбар */
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 10;
+}
+
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #475569;
+    -fx-background-radius: 10;
+}
+
+
+/* ============================================================================
+   4. TAB PANE STYLES
+   ============================================================================ */
+
+/* Основной TabPane */
+.tab-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.tab-pane .tab-header-area {
+    -fx-padding: 0 0 10 0;
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+/* Стили вкладок */
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 10 24 10 24;
+    -fx-cursor: hand;
+}
+
+/* Выбранная вкладка */
+.tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to bottom, #1e293b, #0f172a);
+    -fx-border-color: #334155 #334155 transparent #334155;
+    -fx-border-width: 1;
+    -fx-border-radius: 8 8 0 0;
+}
+
+/* Вкладка при наведении (не выбранная) */
+.tab-pane .tab:hover:not(:selected) {
+    -fx-background-color: #1e293b;
+}
+
+/* Текст вкладки */
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #60a5fa;
+    -fx-font-weight: 600;
+}
+
+/* Область содержимого вкладки */
+.tab-pane .tab-content-area {
+    -fx-background-color: #0f172a;
+    -fx-padding: 20;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+/* Вложенный TabPane (для менеджера паролей) */
+.tab-pane .tab-pane .tab-header-area {
+    -fx-padding: 5 0 0 0;
+}
+
+.tab-pane .tab-pane .tab {
+    -fx-background-color: #1e293b;
+    -fx-padding: 8 20;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.tab-pane .tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+}
+
+.tab-pane .tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+.tab-pane .tab-pane .tab .tab-label {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+}
+
+
+/* ============================================================================
+   5. BUTTON STYLES
+   ============================================================================ */
+
+/* Основная крипто-кнопка (первичное действие) */
+.crypto-button {
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.3), 8, 0, 0, 2);
+    -fx-transition: all 0.2s ease;
+}
+
+.crypto-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #60a5fa, #3b82f6);
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.5), 12, 0, 0, 3);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.crypto-button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #2563eb, #1d4ed8);
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.2), 4, 0, 0, 1);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Вторичная кнопка действия */
+.action-button {
+    -fx-background-color: #334155;
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: 500;
+    -fx-font-size: 12px;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-transition: all 0.15s ease;
+}
+
+.action-button:hover {
+    -fx-background-color: #475569;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 1);
+}
+
+.action-button:pressed {
+    -fx-background-color: #1e293b;
+}
+
+/* Кнопка опасного действия (удаление) */
+.danger-button {
+    -fx-background-color: linear-gradient(to bottom, #ef4444, #dc2626);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #f87171, #ef4444);
+}
+
+/* Кнопка успешного действия */
+.success-button {
+    -fx-background-color: linear-gradient(to bottom, #10b981, #059669);
+    -fx-text-fill: white;
+}
+
+.success-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #34d399, #10b981);
+}
+
+
+/* ============================================================================
+   6. TEXT FIELDS & INPUT STYLES
+   ============================================================================ */
+
+/* Общие стили для полей ввода */
+.text-field,
+.password-field,
+.text-area,
+.combo-box {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f1f5f9;
+    -fx-border-color: #334155;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12;
+    -fx-font-size: 13px;
+    -fx-prompt-text-fill: #64748b;
+    -fx-highlight-fill: #3b82f6;
+}
+
+/* Состояние фокуса */
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box:focused {
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.2), 6, 0, 0, 0);
+}
+
+/* Область текста - внутреннее содержимое */
+.text-area .content {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 6;
+}
+
+/* Комбобокс - кнопка-стрелка */
+.combo-box .arrow-button {
+    -fx-background-color: #334155;
+}
+
+.combo-box .arrow-button:hover {
+    -fx-background-color: #475569;
+}
+
+/* Комбобокс - элементы списка */
+.combo-box .list-cell {
+    -fx-text-fill: #f1f5f9;
+    -fx-background-color: #1e293b;
+}
+
+.combo-box .list-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+
+/* ============================================================================
+   7. LABEL STYLES
+   ============================================================================ */
+
+/* Заголовок секции */
+.label-header {
+    -fx-font-weight: 700;
+    -fx-text-fill: #60a5fa;
+    -fx-font-size: 15px;
+    -fx-padding: 8 0 4 0;
+    -fx-letter-spacing: 0.5px;
+}
+
+/* Информационная метка (мелкий текст) */
+.info-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-padding: 4 0;
+}
+
+/* Метка для отображения имени файла */
+.file-label {
+    -fx-text-fill: #60a5fa;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+}
+
+/* Статусная метка */
+#statusLabel {
+    -fx-font-size: 12px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+}
+
+
+/* ============================================================================
+   8. TABLE VIEW STYLES
+   ============================================================================ */
+
+/* Таблица */
+.table-view {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+}
+
+/* Заголовок таблицы */
+.table-view .column-header-background {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 8;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+}
+
+/* Строки таблицы */
+.table-view .table-row-cell {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #1e293b;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #0f172a;
+}
+
+/* Выбранная строка */
+.table-view .table-row-cell:selected {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 1;
+}
+
+/* Строка при наведении */
+.table-view .table-row-cell:hover {
+    -fx-background-color: #1e293b;
+}
+
+/* Ячейки таблицы */
+.table-view .table-cell {
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 10 8;
+    -fx-font-size: 12px;
+}
+
+
+/* ============================================================================
+   9. SLIDER STYLES
+   ============================================================================ */
+
+.slider {
+    -fx-show-tick-labels: true;
+}
+
+.slider .track {
+    -fx-background-color: #334155;
+    -fx-background-radius: 4;
+}
+
+.slider .thumb {
+    -fx-background-color: #60a5fa;
+    -fx-background-radius: 10;
+    -fx-pref-width: 16;
+    -fx-pref-height: 16;
+    -fx-effect: dropshadow(gaussian, rgba(96,165,250,0.5), 4, 0, 0, 0);
+}
+
+.slider .thumb:hover {
+    -fx-background-color: #3b82f6;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.slider .axis {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 10px;
+}
+
+.slider .axis-tick-mark {
+    -fx-stroke: #475569;
+}
+
+
+/* ============================================================================
+   10. CHECKBOX STYLES
+   ============================================================================ */
+
+.check-box {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 12px;
+}
+
+.check-box .box {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #3b82f6;
+    -fx-border-color: #3b82f6;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+
+/* ============================================================================
+   11. SPLIT PANE & DIVIDER STYLES
+   ============================================================================ */
+
+.split-pane {
+    -fx-background-color: #0f172a;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.split-pane-divider {
+    -fx-background-color: #1e293b;
+    -fx-pref-width: 2;
+    -fx-padding: 0 1;
+}
+
+
+/* ============================================================================
+   12. SEPARATOR STYLES
+   ============================================================================ */
+
+.separator {
+    -fx-background-color: #334155;
+}
+
+.separator .line {
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+}
+
+
+/* ============================================================================
+   13. TOOLTIP STYLES
+   ============================================================================ */
+
+.tooltip {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 11px;
+    -fx-background-radius: 6;
+    -fx-border-color: #3b82f6;
+    -fx-border-radius: 6;
+    -fx-padding: 6 10;
+}
+
+
+/* ============================================================================
+   14. COMBO BOX POPUP STYLES
+   ============================================================================ */
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: #e2e8f0;
+    -fx-background-color: #1e293b;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #334155;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #3b82f6;
+}
+
+
+/* ============================================================================
+   15. PROGRESS INDICATOR STYLES
+   ============================================================================ */
+
+.progress-indicator {
+    -fx-progress-color: #3b82f6;
+}
+
+.progress-bar {
+    -fx-accent: #3b82f6;
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 4;
+}
+
+.progress-bar .track {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 4;
+}
+
+
+/* ============================================================================
+   16. DIALOG & ALERT STYLES
+   ============================================================================ */
+
+.dialog-pane {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #1e293b;
+    -fx-border-radius: 12 12 0 0;
+}
+
+.dialog-pane .content {
+    -fx-text-fill: #e2e8f0;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: #475569;
+}
+
+
+/* ============================================================================
+   17. MENU BAR & CONTEXT MENU STYLES
+   ============================================================================ */
+
+.menu-bar {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.menu {
+    -fx-text-fill: #e2e8f0;
+}
+
+.menu:hover {
+    -fx-background-color: #1e293b;
+}
+
+.context-menu {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+}
+
+.menu-item {
+    -fx-text-fill: #e2e8f0;
+}
+
+.menu-item:hover {
+    -fx-background-color: #334155;
+}
+
+
+/* ============================================================================
+   18. SPECIAL COMPONENT STYLES
+   ============================================================================ */
+
+/* Индикатор сложности пароля */
+.strength-weak {
+    -fx-text-fill: #ef4444;
+    -fx-font-weight: bold;
+}
+
+.strength-fair {
+    -fx-text-fill: #f59e0b;
+    -fx-font-weight: bold;
+}
+
+.strength-good {
+    -fx-text-fill: #10b981;
+    -fx-font-weight: bold;
+}
+
+.strength-excellent {
+    -fx-text-fill: #34d399;
+    -fx-font-weight: bold;
+}
+
+/* Поле сгенерированного пароля (моноширинный шрифт) */
+#generatedPasswordField {
+    -fx-font-family: "Consolas", "Monaco", monospace;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+/* Отображение выбранного файла */
+#selectedFileLabel {
+    -fx-text-fill: #60a5fa;
+    -fx-font-weight: 600;
+    -fx-background-color: #1e293b;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-font-family: monospace;
+    -fx-font-size: 12px;
+}
+
+/* Метки размера ключа */
+#asymmetricKeySizeLabel,
+#fileKeySizeLabel,
+#keySizeLabel {
+    -fx-background-color: #1e293b;
+    -fx-padding: 6 12;
+    -fx-background-radius: 20;
+    -fx-font-family: monospace;
+    -fx-font-weight: 500;
+}
+
+/* Анимация пульсации для статуса */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+/* Индикатор загрузки */
+.progress-indicator:indeterminate {
+    -fx-effect: dropshadow(gaussian, rgba(59,130,246,0.5), 10, 0, 0, 0);
+}
+
+
+/* ============================================================================
+   19. RESPONSIVE LAYOUT ADJUSTMENTS
+   ============================================================================ */
+
+/* Отступы между элементами в контейнерах */
+VBox, HBox {
+    -fx-spacing: 10;
+}
+
+/* Основной контейнер */
+#mainContent {
+    -fx-padding: 20;
+}
+
+/* Контейнер кнопок */
+.button-container {
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+/* Добавьте в конец файла styles.css */
+
+/* Плавное расширение TextArea при фокусе */
+.text-area {
+    -fx-transition: all 0.2s ease;
+}
+
+.text-area:focused {
+    -fx-pref-height: 120;
+}
+
+.text-area .content {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 6;
+}
+
+/* Компактные поля для ключей */
+#publicKeyArea, #privateKeyArea {
+    -fx-font-size: 14px;
+}
+
+/* Анимация при изменении размера */
+.text-area {
+    -fx-pref-height: 80;
+}
+
+.text-area:focused {
+    -fx-pref-height: 120;
+}

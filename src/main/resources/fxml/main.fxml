@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+
+<!--
+  ============================================================================
+  FXML: main.fxml
+  Контроллер: MainController
+  Описание: Главное окно приложения CryptoPass.
+           Содержит верхнюю панель с индикатором статуса пользователя
+           и основной TabPane с двумя вкладками:
+           - Шифрование (включает все криптографические функции)
+           - Менеджер паролей (требует авторизации)
+  ============================================================================
+-->
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.cryptopass.controllers.MainController">
+    <padding>
+        <Insets top="10" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Верхняя панель с индикатором пользователя -->
+    <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 0 0 5 0;">
+        <Region HBox.hgrow="ALWAYS" />
+        <HBox alignment="CENTER" spacing="8" style="-fx-background-color: #1e293b; -fx-background-radius: 15; -fx-padding: 5 12;">
+            <ImageView fx:id="userStatusIcon" fitHeight="14" fitWidth="14" preserveRatio="true"/>
+            <Label fx:id="userStatusLabel" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+        </HBox>
+    </HBox>
+
+    <!-- Основной TabPane с двумя вкладками -->
+    <TabPane fx:id="tabPane" VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+
+        <!-- Вкладка "Шифрование" -->
+        <Tab text="Шифрование" closable="false">
+            <fx:include source="encryption.fxml"/>
+        </Tab>
+
+        <!-- Вкладка "Менеджер паролей" -->
+        <Tab text="Менеджер паролей" closable="false">
+            <fx:include source="password_manager.fxml"/>
+        </Tab>
+
+    </TabPane>
+</VBox>

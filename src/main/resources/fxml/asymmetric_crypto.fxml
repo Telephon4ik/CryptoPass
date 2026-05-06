@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cryptopass.controllers.AsymmetricCryptoController"
+            style="-fx-background-color: transparent; -fx-background: transparent;">
+    <VBox spacing="10">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <!-- Выбор алгоритма -->
+        <Label text="Выберите алгоритм:" styleClass="label-header">
+            <font><Font size="14"/></font>
+        </Label>
+        <ComboBox fx:id="asymmetricAlgorithmCombo" maxWidth="300"/>
+        <Label fx:id="asymmetricKeySizeLabel" styleClass="info-label"/>
+
+        <!-- Кнопка генерации ключей -->
+        <Button onAction="#generateAsymmetricKeys" styleClass="crypto-button" maxWidth="250">
+            <graphic>
+                <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                    <Image url="@/icons/key/key-generate16.png"/>
+                </ImageView>
+            </graphic>
+            <font><Font size="13"/></font>
+            <text>Сгенерировать ключи</text>
+        </Button>
+
+        <Separator/>
+
+        <!-- Публичный ключ (для шифрования) -->
+        <Label text="Публичный ключ (для шифрования):" styleClass="label-header">
+            <font><Font size="14"/></font>
+        </Label>
+        <TextArea fx:id="publicKeyArea" wrapText="true" prefHeight="60" promptText="Публичный ключ появится здесь после генерации..."/>
+
+        <!-- Приватный ключ (для расшифровки) -->
+        <Label text="Приватный ключ (для расшифровки):" styleClass="label-header">
+            <font><Font size="14"/></font>
+        </Label>
+        <TextArea fx:id="privateKeyArea" wrapText="true" prefHeight="60" promptText="Приватный ключ появится здесь после генерации..."/>
+
+        <Separator/>
+
+        <!-- Входной текст -->
+        <Label text="Входной текст:" styleClass="label-header">
+            <font><Font size="14"/></font>
+        </Label>
+        <TextArea fx:id="asymmetricInputArea" wrapText="true" prefHeight="80" promptText="Введите текст для асимметричного шифрования..."/>
+
+        <!-- Панель действий -->
+        <HBox spacing="10">
+            <Button onAction="#encryptAsymmetric" styleClass="crypto-button">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                        <Image url="@/icons/encrypt/encrypt16.png"/>
+                    </ImageView>
+                </graphic>
+                <text>Зашифровать (публичным ключом)</text>
+            </Button>
+            <Button onAction="#decryptAsymmetric" styleClass="crypto-button">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                        <Image url="@/icons/decrypt/decrypt16.png"/>
+                    </ImageView>
+                </graphic>
+                <text>Расшифровать (приватным ключом)</text>
+            </Button>
+        </HBox>
+
+        <!-- Результат -->
+        <Label text="Результат:" styleClass="label-header">
+            <font><Font size="14"/></font>
+        </Label>
+        <TextArea fx:id="asymmetricOutputArea" wrapText="true" prefHeight="80" editable="false" promptText="Результат асимметричного шифрования..."/>
+    </VBox>
+</ScrollPane>

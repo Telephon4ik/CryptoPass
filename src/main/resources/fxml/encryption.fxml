@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<!--
+  ============================================================================
+  FXML: encryption.fxml (вкладка "Шифрование")
+  Контроллер: не имеет собственного контроллера, использует вложенные FXML
+  Описание: Контейнерная вкладка, объединяющая три подвкладки:
+           - Шифрование текста (encrypt_text.fxml)
+           - Асимметричное шифрование (asymmetric_crypto.fxml)
+           - QR-коды (qr_generator.fxml)
+  ============================================================================
+-->
+
+<TabPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" tabClosingPolicy="UNAVAILABLE">
+
+    <!-- Вкладка: Шифрование текста (включает и текстовое, и файловое шифрование) -->
+    <Tab text="Шифрование текста" closable="false">
+        <fx:include source="encrypt_text.fxml"/>
+    </Tab>
+
+    <!-- Вкладка: Асимметричное шифрование -->
+    <Tab text="Асимметричное шифрование" closable="false">
+        <fx:include source="asymmetric_crypto.fxml"/>
+    </Tab>
+
+    <!-- Вкладка: QR-коды -->
+    <Tab text="QR-коды" closable="false">
+        <fx:include source="qr_generator.fxml"/>
+    </Tab>
+
+</TabPane>

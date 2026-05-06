@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cryptopass.controllers.TextCryptoController"
+            style="-fx-background-color: transparent; -fx-background: transparent;">
+    <VBox spacing="10">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <!-- Выбор алгоритма -->
+        <Label text="Выберите алгоритм:" styleClass="label-header">
+            <font><Font size="14"/></font>
+        </Label>
+        <ComboBox fx:id="algorithmCombo" maxWidth="300"/>
+        <Label fx:id="keySizeLabel" styleClass="info-label"/>
+
+        <Separator/>
+
+        <!-- ==================== СЕКЦИЯ ФАЙЛОВОГО ШИФРОВАНИЯ ==================== -->
+        <Label text="Файловое шифрование" styleClass="label-header">
+            <font><Font size="13"/></font>
+        </Label>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button onAction="#selectFile" styleClass="crypto-button">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                        <Image url="@/icons/folder/folder-open16.png"/>
+                    </ImageView>
+                </graphic>
+                <text>Выбрать файл</text>
+            </Button>
+        </HBox>
+
+        <!-- Информация о выбранном файле -->
+        <HBox spacing="5" alignment="CENTER_LEFT">
+            <Label text="Файл:" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+            <Label fx:id="selectedFileLabel" styleClass="file-label" text="Не выбран"/>
+        </HBox>
+
+        <!-- Кнопки шифрования/расшифрования файла -->
+        <HBox spacing="10">
+            <Button onAction="#encryptFile" styleClass="crypto-button">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                        <Image url="@/icons/encrypt/encrypt16.png"/>
+                    </ImageView>
+                </graphic>
+                <text>Зашифровать файл</text>
+            </Button>
+            <Button onAction="#decryptFile" styleClass="crypto-button">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                        <Image url="@/icons/decrypt/decrypt16.png"/>
+                    </ImageView>
+                </graphic>
+                <text>Расшифровать файл</text>
+            </Button>
+        </HBox>
+
+        <Separator/>
+
+        <!-- ==================== СЕКЦИЯ ТЕКСТОВОГО ШИФРОВАНИЯ ==================== -->
+        <Label text="Текстовое шифрование" styleClass="label-header">
+            <font><Font size="13"/></font>
+        </Label>
+
+        <!-- Входной текст - теперь компактный, но может расширяться -->
+        <Label text="Входные данные:" styleClass="label-header">
+            <font><Font size="13"/></font>
+        </Label>
+        <TextArea fx:id="inputTextArea" wrapText="true" prefHeight="80" promptText="Введите текст для шифрования..."/>
+
+        <!-- Кнопки шифрования/расшифрования текста -->
+        <HBox spacing="10">
+            <Button onAction="#encryptText" styleClass="crypto-button">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                        <Image url="@/icons/encrypt/encrypt16.png"/>
+                    </ImageView>
+                </graphic>
+                <text>Зашифровать текст</text>
+            </Button>
+            <Button onAction="#decryptText" styleClass="crypto-button">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                        <Image url="@/icons/decrypt/decrypt16.png"/>
+                    </ImageView>
+                </graphic>
+                <text>Расшифровать текст</text>
+            </Button>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Результат - компактный, но расширяемый -->
+        <Label text="Результат:" styleClass="label-header">
+            <font><Font size="13"/></font>
+        </Label>
+        <TextArea fx:id="outputTextArea" wrapText="true" prefHeight="80" editable="false" promptText="Результат операции..."/>
+
+        <!-- Кнопка копирования результата -->
+        <HBox>
+            <Button onAction="#copyResultToClipboard" styleClass="action-button">
+                <graphic>
+                    <ImageView fitHeight="16" fitWidth="16" preserveRatio="true">
+                        <Image url="@/icons/copy/copy16.png"/>
+                    </ImageView>
+                </graphic>
+                <text>Копировать результат</text>
+            </Button>
+        </HBox>
+    </VBox>
+</ScrollPane>
